@@ -1,5 +1,6 @@
 package com.rafaela.contador;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -29,16 +30,36 @@ public class MainActivity extends AppCompatActivity {
 
         //Evento de click para incrementar
         btnInc.setOnClickListener(v -> {
-        contador++;
-        atualizarInterface();
+            contador++;
+            atualizarInterface();
 
         });
 
-        btnDec.setOnClickListener(v->{
-            if(contador>0){
+        btnDec.setOnClickListener(v -> {
+            if (contador > 0) {
                 contador--;
                 atualizarInterface();
             }
         });
     }
+
+        //Método para centralizar e atualiza a UI
+
+        private void atualizarInterface(){
+          tvContador.setText(String.valueOf(contador));
+
+          //Regra de mudança de cor ao atingir limite de 10
+            if(contador>=10 && contador<20){
+                tvContador.setTextColor(Color.RED);
+            }
+            else if(contador>=20){
+                tvContador.setTextColor(Color.BLUE);
+            }
+            else{
+                tvContador.setTextColor(Color.BLACK);
+            }
+
+        }
+
+
 }
